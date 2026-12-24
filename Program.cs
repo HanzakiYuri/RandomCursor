@@ -198,6 +198,16 @@ namespace RandomCursor
             }
         }
 
+        public static string DesktopShortcutPath
+        {
+            get
+            {
+                return Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+                    "RandomCursor.lnk");
+            }
+        }
+
         private const string UninstallRegPath = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\RandomCursor";
 
         public static AppConfig LoadConfig()
@@ -1382,7 +1392,7 @@ namespace RandomCursor
                     if (key != null)
                     {
                         key.SetValue("DisplayName", "RandomCursor", RegistryValueKind.String);
-                        key.SetValue("DisplayVersion", "1.2.0", RegistryValueKind.String);
+                        key.SetValue("DisplayVersion", "1.3.0", RegistryValueKind.String);
                         key.SetValue("Publisher", "RandomCursor", RegistryValueKind.String);
                         key.SetValue("DisplayIcon", exePath + ",0", RegistryValueKind.String);
                         key.SetValue("InstallLocation", BaseDir.TrimEnd('\\'), RegistryValueKind.String);
@@ -1403,6 +1413,7 @@ namespace RandomCursor
             if (File.Exists(StartupShortcutPath)) File.Delete(StartupShortcutPath);
             ClearStartupApprovedFlag();
             if (File.Exists(StartMenuShortcutPath)) File.Delete(StartMenuShortcutPath);
+            if (File.Exists(DesktopShortcutPath)) File.Delete(DesktopShortcutPath);
             Registry.CurrentUser.DeleteSubKeyTree(UninstallRegPath, false);
         }
     }
@@ -3426,7 +3437,7 @@ namespace RandomCursor
             {
                 Application.EnableVisualStyles();
                 DialogResult dr = MessageBox.Show(
-                    "Bạn có muốn gỡ đăng ký RandomCursor khỏi Start Menu, Startup và danh sách Installed Apps của Windows không?\n\n(Thư mục chứa app và các bộ con trỏ vẫn được giữ nguyên để bạn xóa thủ công nếu cần.)",
+                    "Bạn có muốn gỡ đăng ký RandomCursor khỏi Start Menu, Desktop, Startup và danh sách Installed Apps của Windows không?\n\n(Thư mục chứa app và các bộ con trỏ vẫn được giữ nguyên để bạn xóa thủ công nếu cần.)",
                     "Gỡ cài đặt RandomCursor",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question);

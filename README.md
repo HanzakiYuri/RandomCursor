@@ -4,11 +4,11 @@ Lightweight Windows desktop app (C# / .NET Framework 4.x, zero external dependen
 
 ## Download & Quick Start
 
-1. Download **`RandomCursor-v1.2.0.zip`** (or standalone **`RandomCursor.exe`**) from the [Releases](https://github.com/HanzakiYuri/RandomCursor/releases) page.
-2. Extract the archive and either:
-   - Run **`Install.bat`** to install to `%LocalAppData%\Programs\RandomCursor`, create a Start Menu shortcut, and register in Windows *Installed Apps*, **or**
-   - Double-click **`RandomCursor.exe`** directly to run in portable mode.
-3. On first launch, choose whether to enable automatic random cursor switching on Windows startup (you can toggle this anytime using the **Tự đổi khi mở máy** switch in the app).
+1. Download **`RandomCursor-Setup.exe`** (single standalone installer, ~160 KB) from the [Releases](https://github.com/HanzakiYuri/RandomCursor/releases) page.
+2. Double-click **`RandomCursor-Setup.exe`** to open the graphical Setup Wizard:
+   - Confirm installation, pick your preferred install folder (default: `%LocalAppData%\Programs\RandomCursor`), and choose shortcuts (Start Menu & *Installed Apps*, Desktop, Windows Startup).
+   - Automatically creates a dedicated folder with `RandomCursor.exe`, `Cursors\`, `config.ini`, `README.txt`, and `LICENSE.txt` — no admin rights or `.bat` scripts required.
+   - You can delete `RandomCursor-Setup.exe` after installation completes.
 
 ## Features
 
