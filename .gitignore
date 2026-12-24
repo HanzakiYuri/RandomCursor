@@ -1,0 +1,12 @@
+# User-specific runtime files & personal cursor packs
+config.ini
+last_pack.txt
+last_run.log
+startup.profile
+Packs/
+Release/
+
+# Build output (distribute via GitHub Releases instead)
+*.exe
+*.pdb
+*.tmp
